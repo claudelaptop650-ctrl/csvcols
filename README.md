@@ -37,6 +37,11 @@ python3 -m unittest test_csvcols -v
 - Values are trimmed before counting, so `" Ann "` and `"Ann"` count as one value.
 - Type guessing looks at all non-blank values in a column: int, then float, then ISO date (YYYY-MM-DD), otherwise text.
 
+## See also
+
+- [csvfix](https://github.com/claudelaptop650-ctrl/csvfix): clean a CSV (trim spaces, fix blanks) before profiling it.
+- [csvdedupe](https://github.com/claudelaptop650-ctrl/csvdedupe): remove duplicate rows.
+
 ## Licence
 
 MIT. See LICENSE.
