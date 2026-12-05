@@ -14,7 +14,8 @@ Joined: type=date rows=3 blank=0 unique=2 shortest='2026-01-02' longest='2026-01
 ## Install
 
 ```
-pip install .
+pipx install git+https://github.com/claudelaptop650-ctrl/csvcols
+# or, from a clone inside a virtual environment: pip install .
 ```
 
 Or run `python3 csvcols.py file.csv` without installing.
