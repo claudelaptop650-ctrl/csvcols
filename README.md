@@ -19,6 +19,12 @@ pip install .
 
 Or run `python3 csvcols.py file.csv` without installing.
 
+Use `--json` for machine-readable output (a list with one object per column):
+
+```
+csvcols people.csv --json
+```
+
 ## Tests
 
 ```

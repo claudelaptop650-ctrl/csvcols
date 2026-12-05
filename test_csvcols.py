@@ -32,6 +32,27 @@ class TestCsvcols(unittest.TestCase):
     def test_cli_missing_file(self):
         self.assertEqual(cli(["does_not_exist.csv"]), 1)
 
+    def test_cli_json_output(self):
+        import contextlib
+        import io
+        import json
+        import os
+        import tempfile
+
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as f:
+            f.write("id,name\n1,Ann\n2,\n")
+            path = f.name
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(cli([path, "--json"]), 0)
+            data = json.loads(buf.getvalue())
+            self.assertEqual(data[0]["name"], "id")
+            self.assertEqual(data[0]["type"], "int")
+            self.assertEqual(data[1]["blank"], 1)
+        finally:
+            os.unlink(path)
+
 
 if __name__ == "__main__":
     unittest.main()

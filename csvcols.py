@@ -10,9 +10,10 @@ Usage:
 import argparse
 import csv
 import datetime
+import json
 import sys
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 def guess_type(values):
@@ -88,6 +89,7 @@ def format_report(report):
 def cli(argv=None):
     parser = argparse.ArgumentParser(description="Profile each column of a CSV file.")
     parser.add_argument("input", help="CSV file to profile")
+    parser.add_argument("--json", action="store_true", help="print the report as JSON")
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
     try:
@@ -100,7 +102,10 @@ def cli(argv=None):
     if not report:
         print("csvcols: file is empty", file=sys.stderr)
         return 1
-    print(format_report(report))
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        print(format_report(report))
     return 0
 
 
