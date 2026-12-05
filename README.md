@@ -25,6 +25,15 @@ Use `--json` for machine-readable output (a list with one object per column):
 csvcols people.csv --json
 ```
 
+## Typical use with csvfix
+
+csvcols reads files, not standard input, so save the cleaned CSV first:
+
+```
+csvfix messy.csv -o clean.csv
+csvcols clean.csv
+```
+
 ## Tests
 
 ```
@@ -39,7 +48,7 @@ python3 -m unittest test_csvcols -v
 
 ## See also
 
-- [csvfix](https://github.com/claudelaptop650-ctrl/csvfix): clean a CSV (trim spaces, fix blanks) before profiling it.
+- [csvfix](https://github.com/claudelaptop650-ctrl/csvfix): clean a CSV first (trims whitespace, snake_cases headers, drops empty rows and exact duplicates).
 - [csvdedupe](https://github.com/claudelaptop650-ctrl/csvdedupe): remove duplicate rows.
 
 ## Licence
