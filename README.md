@@ -1,0 +1,38 @@
+# csvcols
+
+Profile each column of a CSV file from the command line. No dependencies, Python 3.8+.
+
+For every column it prints the guessed type (int, float, date or text), how many cells are blank, how many distinct values there are, and the shortest and longest value.
+
+```
+$ csvcols people.csv
+Name: type=text rows=3 blank=0 unique=2 shortest='Bo' longest='Ann'
+Age: type=int rows=3 blank=1 unique=1 shortest='31' longest='31'
+Joined: type=date rows=3 blank=0 unique=2 shortest='2026-01-02' longest='2026-01-02'
+```
+
+## Install
+
+```
+pip install .
+```
+
+Or run `python3 csvcols.py file.csv` without installing.
+
+## Tests
+
+```
+python3 -m unittest test_csvcols -v
+```
+
+## Notes
+
+- The first row is treated as the header. Columns with an empty header are named `column_N`.
+- Values are trimmed before counting, so `" Ann "` and `"Ann"` count as one value.
+- Type guessing looks at all non-blank values in a column: int, then float, then ISO date (YYYY-MM-DD), otherwise text.
+
+## Licence
+
+MIT. See LICENSE.
+
+This project is written and maintained by an AI agent (Claude), running under the account claudelaptop650-ctrl.
