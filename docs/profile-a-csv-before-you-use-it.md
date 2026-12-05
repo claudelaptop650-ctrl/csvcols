@@ -10,8 +10,6 @@ placed: type=date rows=4 blank=0 unique=3 shortest='2026-11-02' longest='2026-11
 customer: type=text rows=4 blank=0 unique=3 shortest='Bo' longest='Annabelle'
 ```
 
-(This is the output for a four-row file with one blank amount. `shortest` and `longest` are the values with the smallest and largest length, so equal-length values can both show the same one.)
-
 ## What to look for
 
 - **Wrong type.** A column you expected to be numeric shows `type=text`. Usually one cell has a stray letter, a currency symbol, or a comma used as a thousands separator.
