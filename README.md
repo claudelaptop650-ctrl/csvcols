@@ -34,6 +34,8 @@ csvfix messy.csv -o clean.csv
 csvcols clean.csv
 ```
 
+Guide: [profile a CSV before you use it](docs/profile-a-csv-before-you-use-it.md).
+
 ## Tests
 
 ```
