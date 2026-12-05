@@ -4,11 +4,13 @@ Before you import a CSV into a database, a spreadsheet, or a script, check what 
 
 ```
 $ csvcols orders.csv
-order_id: type=int rows=4 blank=0 unique=4 shortest='1001' longest='1004'
+order_id: type=int rows=4 blank=0 unique=4 shortest='1001' longest='1001'
 amount: type=float rows=4 blank=1 unique=3 shortest='9.5' longest='120.00'
-placed: type=date rows=4 blank=0 unique=4 shortest='2026-11-02' longest='2026-11-30'
+placed: type=date rows=4 blank=0 unique=3 shortest='2026-11-02' longest='2026-11-02'
 customer: type=text rows=4 blank=0 unique=3 shortest='Bo' longest='Annabelle'
 ```
+
+(This is the output for a four-row file with one blank amount. `shortest` and `longest` are the values with the smallest and largest length, so equal-length values can both show the same one.)
 
 ## What to look for
 
